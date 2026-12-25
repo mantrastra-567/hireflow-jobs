@@ -109,6 +109,14 @@ type CloudinaryMediaAdapter struct {
 
 func (a *CloudinaryMediaAdapter) Name() string { return "cloudinary" }
 
+// buildCloudinaryTransformation formats Cloudinary resize directives preserving width and height order.
+func buildCloudinaryTransformation(width, height int) string {
+	if width <= 0 || height <= 0 {
+		return ""
+	}
+	return fmt.Sprintf("w_%d,h_%d,c_fill,q_auto", width, height)
+}
+
 func (a *CloudinaryMediaAdapter) Upload(ctx context.Context, file multipart.File, header *multipart.FileHeader, opts UploadOptions) (*UploadResult, error) {
 	if _, err := ValidateImageUpload(file, header); err != nil {
 		return nil, err
@@ -125,9 +133,8 @@ func (a *CloudinaryMediaAdapter) Upload(ctx context.Context, file multipart.File
 		folder = "hireflow-jobs"
 	}
 	params := uploader.UploadParams{Folder: folder}
-	if opts.Width > 0 && opts.Height > 0 {
-		// Bug C02b: Swapped width/height transform dimensions.
-		params.Transformation = fmt.Sprintf("w_%d,h_%d,c_fill,q_auto", opts.Height, opts.Width)
+	if transform := buildCloudinaryTransformation(opts.Width, opts.Height); transform != "" {
+		params.Transformation = transform
 	}
 	res, err := cld.Upload.Upload(ctx, file, params)
 	if err != nil {
