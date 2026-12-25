@@ -1,4 +1,4 @@
-module github.com/vishal567vicky-ctrl/hireflow-jobs
+module github.com/mantrastra-567/hireflow-jobs
 
 go 1.24.0
 
