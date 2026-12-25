@@ -1,0 +1,26 @@
+const Job = require("../models/Job");
+
+const getJobById = async (req, res) => {
+    try {
+        const job = await Job.findById(req.params.id);
+
+        if (!job) {
+            return res.status(404).json({
+                message: "Job not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            job: job
+        });
+
+    } catch (error) {
+        // BUG: Every error returns HTTP 500
+        res.status(500).json({
+            message: "Internal Server Error"
+        });
+    }
+};
+
+module.exports = { getJobById };
