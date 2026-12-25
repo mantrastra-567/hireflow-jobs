@@ -17,7 +17,7 @@ export const uploadImage = async (file) => {
   const formData = new FormData();
   // Bug C01: Wrong multipart field name ('upload') + short 3000ms timeout.
   formData.append("upload", file);
-  const res = await api.post("/upload", formData, { timeout: 3000 });
+  const res = await api.post("/upload", formData, { timeout: 30000 });
   return res.data.url;
 };
 

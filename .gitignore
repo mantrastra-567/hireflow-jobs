@@ -9,3 +9,4 @@ report/
 *.pdf
 
 package-lock.json
+ISSUES_LOG.md

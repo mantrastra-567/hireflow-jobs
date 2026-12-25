@@ -35,7 +35,7 @@ export const resolveMediaUrl = (url) => {
 export const uploadImage = async (file) => {
   const formData = new FormData();
   formData.append("upload", file);
-  const res = await api.post("/upload", formData, { timeout: 3000 });
+  const res = await api.post("/upload", formData, { timeout: 30000 });
   return res.data.url;
 };
 
